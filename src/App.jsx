@@ -4,16 +4,18 @@ import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
 import NavBar from './components/NavBar'
 import ProductCard from './components/ProductCard'
+import { Outlet } from 'react-router'
 
 function App() {
   
-
+  // will keep the state of the cart in the app, so the navbar can always have it as well as the setter functions being able to update it 
+  const [cartCount, setCartCount] = useState(0); // will start off with 0 items in the cart
 
 
   return (
     <>
-      
-      <ProductCard imageUrl="https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Gianlorenzo_bernini%2C_la_capra_amaltea%2C_ante_1615_%28galleria_borghese%29.jpg/960px-Gianlorenzo_bernini%2C_la_capra_amaltea%2C_ante_1615_%28galleria_borghese%29.jpg" title="Greek Stuff"/>
+      <NavBar cartCount={cartCount}/>
+      <Outlet context={[cartCount, setCartCount]}/>
     </>
   ); 
 }
