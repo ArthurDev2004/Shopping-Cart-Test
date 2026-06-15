@@ -4,6 +4,7 @@ import ProductCard from "./components/ProductCard";
 import CartItem from "./components/CartItem";
 import Home from "./components/Home";
 import Shop from "./components/Shop";
+import Cart from "./components/Cart";
 
 export const routes = createBrowserRouter([
     {
@@ -20,7 +21,7 @@ export const routes = createBrowserRouter([
             },
             {
                 path: "cart",
-                element: <CartItem/>
+                element: <Cart/>
             }
         ]
     }

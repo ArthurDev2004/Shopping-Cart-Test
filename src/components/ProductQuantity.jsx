@@ -41,8 +41,8 @@ export default function ProductQuantity({productCount, setProductCount}){
         <div className="flex flex-row justify-between p-2">
             <input className="w-18 cursor-pointer text-blue-800 text-center text-2xl caret-transparent" onChange={handleNumberInput} value={productCount}/>
             <div className="flex flex-row gap-3.5">
-                <button className="bg-blue-800 text-white p-4 rounded-full h-2 w-2 flex justify-center items-center cursor-pointer" onClick={handleMinusClick}>-</button>
-                <button className="bg-blue-800 text-white p-4 rounded-full h-2 w-2 flex justify-center items-center cursor-pointer" onClick={handlePlusOnClick}>+</button>
+                <button className="bg-blue-800 text-white hover:bg-white hover:text-blue-800 p-4 rounded-full h-2 w-2 flex justify-center items-center cursor-pointer" onClick={handleMinusClick}>-</button>
+                <button className="bg-blue-800 text-white  hover:bg-white hover:text-blue-800 p-4 rounded-full h-2 w-2 flex justify-center items-center cursor-pointer" onClick={handlePlusOnClick}>+</button>
             </div>
         </div>
     )

@@ -4,7 +4,7 @@ import ProductQuantity from "./ProductQuantity";
 import ProductTitle from "./ProductTitle";
 import { useState } from "react";
 
-export default function ProductCard({imageUrl, title, cartCount, setCartCount}){
+export default function ProductCard({id, imageUrl, title, cartCount, setCartCount, cartItems, setCartItems}){
 
     const [productCount, setProductCount] = useState(0); // the state to keep track of the product count for specific product card
 
@@ -14,7 +14,7 @@ export default function ProductCard({imageUrl, title, cartCount, setCartCount}){
             <ProductImage imageUrl={imageUrl}/>
             <ProductTitle title={title}/>
             <ProductQuantity productCount={productCount} setProductCount={setProductCount}/>
-            <AddToCart cartCount={cartCount} setCartCount={setCartCount} productCount={productCount}/>
+            <AddToCart title={title} id={id} cartCount={cartCount} setCartCount={setCartCount} productCount={productCount} setProductCount={setProductCount} cartItems={cartItems} setCartItems={setCartItems}/>
         </article>
     )
 
