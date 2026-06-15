@@ -1,11 +1,12 @@
 import { useEffect } from "react";
 import ProductCard from "./ProductCard";
 import { useState } from "react";
+import { useOutletContext } from "react-router";
 
-
-export default function Shop({cartCount, setCartCount}){
+export default function Shop(){
 
     const [items, setItems] = useState([]); 
+    const [cartCount, setCartCount] = useOutletContext(); // will get the context which is pretty much passing props in terms of the page routing scenario
 
     // make request to api for the products
     useEffect(() =>{
@@ -29,7 +30,7 @@ export default function Shop({cartCount, setCartCount}){
 
     return (
         <div className="grid grid-cols-4 gap-2.5 m-1.5">
-            {items.map((product) => { return <ProductCard key={product.id} imageUrl={product.image} title={product.title}/>})}
+            {items.map((product) => { return <ProductCard key={product.id} imageUrl={product.image} title={product.title} cartCount={cartCount} setCartCount={setCartCount}/>})}
         </div>
     );
 

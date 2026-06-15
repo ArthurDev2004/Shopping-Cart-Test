@@ -1,12 +1,11 @@
 import { useState } from "react"
 
-export default function ProductQuantity(){
+export default function ProductQuantity({productCount, setProductCount}){
 
-    const [productCount, setProdutCount] = useState(0); 
 
     const handlePlusOnClick = () => {
 
-        setProdutCount(productCount+1); // it will increment the product count by 1 when plus is clicked
+        setProductCount(productCount+1); // it will increment the product count by 1 when plus is clicked
 
     }
 
@@ -15,14 +14,24 @@ export default function ProductQuantity(){
         if (productCount === 0)
             return; 
 
-        setProdutCount(productCount-1); // decrement product count
+        setProductCount(productCount-1); // decrement product count
 
     }
 
 
     const handleNumberInput = (event) => {
 
-        setProdutCount(event.target.value); // update the productCount state, which is in turn being the value 
+        if (event.target.value === "")
+        {
+            setProductCount(0); 
+        }
+        else{
+
+        setProductCount(Number(event.target.value)); // update the productCount state, which is in turn being the value, convert the value to a number so it sets the correct type for the state
+
+
+        }
+
         
 
     }
@@ -30,7 +39,7 @@ export default function ProductQuantity(){
 
     return (
         <div className="flex flex-row justify-between p-2">
-            <input className="w-18 cursor-pointer text-blue-800 text-center text-2xl" onChange={handleNumberInput} value={productCount}/>
+            <input className="w-18 cursor-pointer text-blue-800 text-center text-2xl caret-transparent" onChange={handleNumberInput} value={productCount}/>
             <div className="flex flex-row gap-3.5">
                 <button className="bg-blue-800 text-white p-4 rounded-full h-2 w-2 flex justify-center items-center cursor-pointer" onClick={handleMinusClick}>-</button>
                 <button className="bg-blue-800 text-white p-4 rounded-full h-2 w-2 flex justify-center items-center cursor-pointer" onClick={handlePlusOnClick}>+</button>
